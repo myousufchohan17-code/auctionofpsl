@@ -1,0 +1,1445 @@
+{
+    "setName":  "PSL Auction Players",
+    "players":  [
+                    {
+                        "id":  "psl-p001",
+                        "name":  "Babar Azam",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p002",
+                        "name":  "Shaheen Shah Afridi",
+                        "role":  "Bowler",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p003",
+                        "name":  "Mohammad Rizwan",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p004",
+                        "name":  "Shadab Khan",
+                        "role":  "All-rounder",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p005",
+                        "name":  "Saim Ayub",
+                        "role":  "All-rounder",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p006",
+                        "name":  "Fakhar Zaman",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p007",
+                        "name":  "David Warner",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p008",
+                        "name":  "Steve Smith",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p009",
+                        "name":  "Marnus Labuschagne",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p010",
+                        "name":  "Devon Conway",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Marquee Players",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p011",
+                        "name":  "Rilee Rossouw",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p012",
+                        "name":  "Kusal Mendis",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Sri Lanka",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p013",
+                        "name":  "Ryan Burl",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Zimbabwe",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p014",
+                        "name":  "Tom Curran",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p015",
+                        "name":  "Chris Green",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p016",
+                        "name":  "Richard Gleeson",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p017",
+                        "name":  "Peter Siddle",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p018",
+                        "name":  "Dunith Wellalage",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Sri Lanka",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p019",
+                        "name":  "Ashton Turner",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p020",
+                        "name":  "Tanzid Hasan",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "Bangladesh",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p021",
+                        "name":  "Brian Bennett",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "Zimbabwe",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p022",
+                        "name":  "Shoriful Islam",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "Bangladesh",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p023",
+                        "name":  "Kane Williamson",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p024",
+                        "name":  "Jos Buttler",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p025",
+                        "name":  "Jonny Bairstow",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p026",
+                        "name":  "Glenn Maxwell",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p027",
+                        "name":  "Travis Head",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p028",
+                        "name":  "Mitchell Marsh",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p029",
+                        "name":  "Quinton de Kock",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p030",
+                        "name":  "Heinrich Klaasen",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p031",
+                        "name":  "Faf du Plessis",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p032",
+                        "name":  "Andre Russell",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p033",
+                        "name":  "Nicholas Pooran",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  10
+                    },
+                    {
+                        "id":  "psl-p034",
+                        "name":  "Kieron Pollard",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p035",
+                        "name":  "Matthew Short",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p036",
+                        "name":  "Ben Dwarshuis",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p037",
+                        "name":  "Adam Milne",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p038",
+                        "name":  "Kane Richardson",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p039",
+                        "name":  "Daryl Mitchell",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p040",
+                        "name":  "Kyle Jamieson",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p041",
+                        "name":  "Finn Allen",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p042",
+                        "name":  "Wanindu Hasaranga",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Sri Lanka",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p043",
+                        "name":  "Akeal Hosein",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p044",
+                        "name":  "Gudakesh Motie",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p045",
+                        "name":  "Najeebullah Zadran",
+                        "role":  "Batter",
+                        "category":  "International Stars",
+                        "country":  "Afghanistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p046",
+                        "name":  "Tom Kohler-Cadmore",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "International Stars",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p047",
+                        "name":  "Nahid Rana",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "Bangladesh",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p048",
+                        "name":  "David Wiese",
+                        "role":  "All-rounder",
+                        "category":  "International Stars",
+                        "country":  "Namibia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p049",
+                        "name":  "Lizaad Williams",
+                        "role":  "Bowler",
+                        "category":  "International Stars",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p050",
+                        "name":  "Abdullah Shafique",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p051",
+                        "name":  "Saud Shakeel",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p052",
+                        "name":  "Sahibzada Farhan",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p053",
+                        "name":  "Shan Masood",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p054",
+                        "name":  "Usman Khan",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p055",
+                        "name":  "Haider Ali",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p056",
+                        "name":  "Tayyab Tahir",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p057",
+                        "name":  "Azam Khan",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p058",
+                        "name":  "Jason Roy",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p059",
+                        "name":  "Reeza Hendricks",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p060",
+                        "name":  "Mark Chapman",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p061",
+                        "name":  "Ben McDermott",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p062",
+                        "name":  "Sam Harper",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p063",
+                        "name":  "Andries Gous",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "USA",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p064",
+                        "name":  "Sharjeel Khan",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p065",
+                        "name":  "Khawaja Nafay",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p066",
+                        "name":  "Imam-ul-Haq",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p067",
+                        "name":  "Kamran Ghulam",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p068",
+                        "name":  "Umar Amin",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p069",
+                        "name":  "Omair Bin Yousuf",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p070",
+                        "name":  "Mirza Tahir Baig",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p071",
+                        "name":  "Abdul Samad",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p072",
+                        "name":  "Hassan Nawaz",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p073",
+                        "name":  "Sharoon Siraj",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p074",
+                        "name":  "James Vince",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p075",
+                        "name":  "Rassie van der Dussen",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p076",
+                        "name":  "Evin Lewis",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p077",
+                        "name":  "Brandon King",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p078",
+                        "name":  "Avishka Fernando",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "Sri Lanka",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p079",
+                        "name":  "Dawid Malan",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p080",
+                        "name":  "William Smeed",
+                        "role":  "Batter",
+                        "category":  "Batters",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p081",
+                        "name":  "Haris Rauf",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p082",
+                        "name":  "Naseem Shah",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  8
+                    },
+                    {
+                        "id":  "psl-p083",
+                        "name":  "Mohammad Hasnain",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p084",
+                        "name":  "Abbas Afridi",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p085",
+                        "name":  "Hasan Ali",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p086",
+                        "name":  "Ihsanullah",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p087",
+                        "name":  "Mohammad Amir",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p088",
+                        "name":  "Mustafizur Rahman",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Bangladesh",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p089",
+                        "name":  "Adam Zampa",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p090",
+                        "name":  "Tabraiz Shamsi",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p091",
+                        "name":  "Alzarri Joseph",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p092",
+                        "name":  "Riley Meredith",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p093",
+                        "name":  "Abrar Ahmed",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p094",
+                        "name":  "Usama Mir",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p095",
+                        "name":  "Shahnawaz Dahani",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p096",
+                        "name":  "Mir Hamza",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p097",
+                        "name":  "Mohammad Wasim Jr",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p098",
+                        "name":  "Khurram Shahzad",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p099",
+                        "name":  "Mohammad Ali",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p100",
+                        "name":  "Mohammad Abbas Afridi",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p101",
+                        "name":  "Zaman Khan",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p102",
+                        "name":  "Arshad Iqbal",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p103",
+                        "name":  "Akif Javed",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p104",
+                        "name":  "Kashif Ali",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p105",
+                        "name":  "Faisal Akram",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p106",
+                        "name":  "Sufyan Moqim",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p107",
+                        "name":  "Josh Little",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "Ireland",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p108",
+                        "name":  "Chris Jordan",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p109",
+                        "name":  "Reece Topley",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p110",
+                        "name":  "Jayden Seales",
+                        "role":  "Bowler",
+                        "category":  "Bowlers",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p111",
+                        "name":  "Sikandar Raza",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Zimbabwe",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p112",
+                        "name":  "Imad Wasim",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p113",
+                        "name":  "Faheem Ashraf",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p114",
+                        "name":  "Mohammad Nawaz",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p115",
+                        "name":  "Iftikhar Ahmed",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p116",
+                        "name":  "Aamer Jamal",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p117",
+                        "name":  "Khushdil Shah",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p118",
+                        "name":  "Moeen Ali",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p119",
+                        "name":  "Daniel Sams",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p120",
+                        "name":  "Michael Bracewell",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p121",
+                        "name":  "Aaron Hardie",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p122",
+                        "name":  "Dipendra Singh Airee",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Nepal",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p123",
+                        "name":  "Salman Ali Agha",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p124",
+                        "name":  "Hussain Talat",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p125",
+                        "name":  "Aamer Yamin",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p126",
+                        "name":  "Mubasir Khan",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p127",
+                        "name":  "Danish Aziz",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p128",
+                        "name":  "Asif Ali",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p129",
+                        "name":  "Anwar Ali",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p130",
+                        "name":  "David Willey",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "England",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p131",
+                        "name":  "Jimmy Neesham",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "New Zealand",
+                        "status":  "available",
+                        "basePrice":  6
+                    },
+                    {
+                        "id":  "psl-p132",
+                        "name":  "Jason Holder",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "West Indies",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p133",
+                        "name":  "Curtis Campher",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Ireland",
+                        "status":  "available",
+                        "basePrice":  4
+                    },
+                    {
+                        "id":  "psl-p134",
+                        "name":  "Shakib Al Hasan",
+                        "role":  "All-rounder",
+                        "category":  "All-rounders",
+                        "country":  "Bangladesh",
+                        "status":  "available",
+                        "basePrice":  7
+                    },
+                    {
+                        "id":  "psl-p135",
+                        "name":  "Sameer Minhas",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p136",
+                        "name":  "Farhan Yousaf",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p137",
+                        "name":  "Shamyl Hussain",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p138",
+                        "name":  "Ubaid Shah",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p139",
+                        "name":  "Ali Raza",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p140",
+                        "name":  "Abdul Subhan",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p141",
+                        "name":  "Maaz Sadaqat",
+                        "role":  "All-rounder",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p142",
+                        "name":  "Hunain Shah",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p143",
+                        "name":  "Arafat Minhas",
+                        "role":  "All-rounder",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p144",
+                        "name":  "Qasim Akram",
+                        "role":  "All-rounder",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p145",
+                        "name":  "Muhammad Huraira",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  3
+                    },
+                    {
+                        "id":  "psl-p146",
+                        "name":  "Mehran Mumtaz",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p147",
+                        "name":  "Abdul Faseeh",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p148",
+                        "name":  "Abdul Wahid Bangalzai",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p149",
+                        "name":  "Abdullah Fazal",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p150",
+                        "name":  "Aimal Khan",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p151",
+                        "name":  "Ali Asfand",
+                        "role":  "All-rounder",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p152",
+                        "name":  "Arif Yaqoob",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p153",
+                        "name":  "Jahandad Khan",
+                        "role":  "All-rounder",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p154",
+                        "name":  "Musa Khan",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p155",
+                        "name":  "Nisar Ahmed",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p156",
+                        "name":  "Saad Masood",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p157",
+                        "name":  "Saifullah Bangash",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p158",
+                        "name":  "Sameen Gul",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p159",
+                        "name":  "Waseem Akram Jr",
+                        "role":  "Bowler",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    },
+                    {
+                        "id":  "psl-p160",
+                        "name":  "Yasir Khan",
+                        "role":  "Batter",
+                        "category":  "Emerging Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  5
+                    }
+                ]
+}
