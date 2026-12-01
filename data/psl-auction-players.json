@@ -2,85 +2,13 @@
     "setName":  "PSL Auction Players",
     "players":  [
                     {
-                        "id":  "psl-p001",
-                        "name":  "Babar Azam",
-                        "role":  "Batter",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  10
-                    },
-                    {
-                        "id":  "psl-p002",
-                        "name":  "Shaheen Shah Afridi",
-                        "role":  "Bowler",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  10
-                    },
-                    {
-                        "id":  "psl-p003",
-                        "name":  "Mohammad Rizwan",
-                        "role":  "Wicketkeeper-Batter",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  10
-                    },
-                    {
-                        "id":  "psl-p004",
-                        "name":  "Shadab Khan",
-                        "role":  "All-rounder",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  8
-                    },
-                    {
-                        "id":  "psl-p005",
-                        "name":  "Saim Ayub",
-                        "role":  "All-rounder",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  8
-                    },
-                    {
-                        "id":  "psl-p006",
-                        "name":  "Fakhar Zaman",
-                        "role":  "Batter",
-                        "category":  "Marquee Players",
-                        "country":  "Pakistan",
-                        "status":  "available",
-                        "basePrice":  8
-                    },
-                    {
-                        "id":  "psl-p007",
-                        "name":  "David Warner",
-                        "role":  "Batter",
-                        "category":  "Marquee Players",
-                        "country":  "Australia",
-                        "status":  "available",
-                        "basePrice":  10
-                    },
-                    {
-                        "id":  "psl-p008",
-                        "name":  "Steve Smith",
-                        "role":  "Batter",
-                        "category":  "Marquee Players",
-                        "country":  "Australia",
-                        "status":  "available",
-                        "basePrice":  8
-                    },
-                    {
                         "id":  "psl-p009",
                         "name":  "Marnus Labuschagne",
                         "role":  "Batter",
                         "category":  "Marquee Players",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p010",
@@ -89,16 +17,70 @@
                         "category":  "Marquee Players",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  0.5
                     },
                     {
-                        "id":  "psl-p011",
-                        "name":  "Rilee Rossouw",
+                        "id":  "psl-p008",
+                        "name":  "Steve Smith",
                         "role":  "Batter",
                         "category":  "Marquee Players",
-                        "country":  "South Africa",
+                        "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
+                    },
+                    {
+                        "id":  "psl-p005",
+                        "name":  "Saim Ayub",
+                        "role":  "All-rounder",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  1
+                    },
+                    {
+                        "id":  "psl-p003",
+                        "name":  "Mohammad Rizwan",
+                        "role":  "Wicketkeeper-Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p004",
+                        "name":  "Shadab Khan",
+                        "role":  "All-rounder",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  1
+                    },
+                    {
+                        "id":  "psl-p001",
+                        "name":  "Babar Azam",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p002",
+                        "name":  "Shaheen Shah Afridi",
+                        "role":  "Bowler",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p006",
+                        "name":  "Fakhar Zaman",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Pakistan",
+                        "status":  "available",
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p012",
@@ -107,7 +89,25 @@
                         "category":  "Marquee Players",
                         "country":  "Sri Lanka",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
+                    },
+                    {
+                        "id":  "psl-p007",
+                        "name":  "David Warner",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "Australia",
+                        "status":  "available",
+                        "basePrice":  2
+                    },
+                    {
+                        "id":  "psl-p011",
+                        "name":  "Rilee Rossouw",
+                        "role":  "Batter",
+                        "category":  "Marquee Players",
+                        "country":  "South Africa",
+                        "status":  "available",
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p013",
@@ -116,7 +116,7 @@
                         "category":  "International Stars",
                         "country":  "Zimbabwe",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p014",
@@ -125,7 +125,7 @@
                         "category":  "International Stars",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p015",
@@ -134,7 +134,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p016",
@@ -143,7 +143,7 @@
                         "category":  "International Stars",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p017",
@@ -152,7 +152,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p018",
@@ -161,7 +161,7 @@
                         "category":  "International Stars",
                         "country":  "Sri Lanka",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p019",
@@ -170,7 +170,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p020",
@@ -179,7 +179,7 @@
                         "category":  "International Stars",
                         "country":  "Bangladesh",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p021",
@@ -188,7 +188,7 @@
                         "category":  "International Stars",
                         "country":  "Zimbabwe",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p022",
@@ -197,7 +197,7 @@
                         "category":  "International Stars",
                         "country":  "Bangladesh",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p023",
@@ -206,7 +206,7 @@
                         "category":  "International Stars",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p024",
@@ -215,7 +215,7 @@
                         "category":  "International Stars",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  10
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p025",
@@ -224,7 +224,7 @@
                         "category":  "International Stars",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p026",
@@ -233,7 +233,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  10
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p027",
@@ -242,7 +242,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p028",
@@ -251,7 +251,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p029",
@@ -260,7 +260,7 @@
                         "category":  "International Stars",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p030",
@@ -269,7 +269,7 @@
                         "category":  "International Stars",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p031",
@@ -278,7 +278,7 @@
                         "category":  "International Stars",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p032",
@@ -287,7 +287,7 @@
                         "category":  "International Stars",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  10
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p033",
@@ -296,7 +296,7 @@
                         "category":  "International Stars",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  10
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p034",
@@ -305,7 +305,7 @@
                         "category":  "International Stars",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p035",
@@ -314,7 +314,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p036",
@@ -323,7 +323,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p037",
@@ -332,7 +332,7 @@
                         "category":  "International Stars",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p038",
@@ -341,7 +341,7 @@
                         "category":  "International Stars",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p039",
@@ -350,7 +350,7 @@
                         "category":  "International Stars",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p040",
@@ -359,7 +359,7 @@
                         "category":  "International Stars",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p041",
@@ -368,7 +368,7 @@
                         "category":  "International Stars",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p042",
@@ -377,7 +377,7 @@
                         "category":  "International Stars",
                         "country":  "Sri Lanka",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  1
                     },
                     {
                         "id":  "psl-p043",
@@ -386,7 +386,7 @@
                         "category":  "International Stars",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p044",
@@ -395,7 +395,7 @@
                         "category":  "International Stars",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p045",
@@ -404,7 +404,7 @@
                         "category":  "International Stars",
                         "country":  "Afghanistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p046",
@@ -413,7 +413,7 @@
                         "category":  "International Stars",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p047",
@@ -422,7 +422,7 @@
                         "category":  "International Stars",
                         "country":  "Bangladesh",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p048",
@@ -431,7 +431,7 @@
                         "category":  "International Stars",
                         "country":  "Namibia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p049",
@@ -440,7 +440,7 @@
                         "category":  "International Stars",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p050",
@@ -449,7 +449,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p051",
@@ -458,7 +458,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p052",
@@ -467,7 +467,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p053",
@@ -476,7 +476,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p054",
@@ -485,7 +485,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p055",
@@ -494,7 +494,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p056",
@@ -503,7 +503,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p057",
@@ -512,7 +512,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p058",
@@ -521,7 +521,7 @@
                         "category":  "Batters",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p059",
@@ -530,7 +530,7 @@
                         "category":  "Batters",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p060",
@@ -539,7 +539,7 @@
                         "category":  "Batters",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p061",
@@ -548,7 +548,7 @@
                         "category":  "Batters",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p062",
@@ -557,7 +557,7 @@
                         "category":  "Batters",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p063",
@@ -566,7 +566,7 @@
                         "category":  "Batters",
                         "country":  "USA",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p064",
@@ -575,7 +575,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p065",
@@ -584,7 +584,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p066",
@@ -593,7 +593,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p067",
@@ -602,7 +602,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p068",
@@ -611,7 +611,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p069",
@@ -620,7 +620,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p070",
@@ -629,7 +629,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p071",
@@ -638,7 +638,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p072",
@@ -647,7 +647,7 @@
                         "category":  "Batters",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p073",
@@ -665,7 +665,7 @@
                         "category":  "Batters",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p075",
@@ -674,7 +674,7 @@
                         "category":  "Batters",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p076",
@@ -683,7 +683,7 @@
                         "category":  "Batters",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p077",
@@ -692,7 +692,7 @@
                         "category":  "Batters",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p078",
@@ -701,7 +701,7 @@
                         "category":  "Batters",
                         "country":  "Sri Lanka",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p079",
@@ -710,7 +710,7 @@
                         "category":  "Batters",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p080",
@@ -719,7 +719,7 @@
                         "category":  "Batters",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p081",
@@ -728,7 +728,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p082",
@@ -737,7 +737,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  8
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p083",
@@ -746,7 +746,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p084",
@@ -755,7 +755,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p085",
@@ -764,7 +764,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p086",
@@ -773,7 +773,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p087",
@@ -782,7 +782,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p088",
@@ -791,7 +791,7 @@
                         "category":  "Bowlers",
                         "country":  "Bangladesh",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p089",
@@ -800,7 +800,7 @@
                         "category":  "Bowlers",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p090",
@@ -809,7 +809,7 @@
                         "category":  "Bowlers",
                         "country":  "South Africa",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p091",
@@ -818,7 +818,7 @@
                         "category":  "Bowlers",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p092",
@@ -827,7 +827,7 @@
                         "category":  "Bowlers",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p093",
@@ -836,7 +836,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p094",
@@ -845,7 +845,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p095",
@@ -854,7 +854,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p096",
@@ -863,7 +863,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p097",
@@ -872,7 +872,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p098",
@@ -881,7 +881,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p099",
@@ -890,7 +890,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p100",
@@ -899,7 +899,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p101",
@@ -908,7 +908,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p102",
@@ -917,7 +917,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p103",
@@ -926,7 +926,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p104",
@@ -935,7 +935,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p105",
@@ -944,7 +944,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p106",
@@ -953,7 +953,7 @@
                         "category":  "Bowlers",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p107",
@@ -962,7 +962,7 @@
                         "category":  "Bowlers",
                         "country":  "Ireland",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p108",
@@ -971,7 +971,7 @@
                         "category":  "Bowlers",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p109",
@@ -980,7 +980,7 @@
                         "category":  "Bowlers",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p110",
@@ -989,7 +989,7 @@
                         "category":  "Bowlers",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p111",
@@ -998,7 +998,7 @@
                         "category":  "All-rounders",
                         "country":  "Zimbabwe",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p112",
@@ -1007,7 +1007,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p113",
@@ -1016,7 +1016,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p114",
@@ -1025,7 +1025,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p115",
@@ -1034,7 +1034,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p116",
@@ -1043,7 +1043,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p117",
@@ -1052,7 +1052,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p118",
@@ -1061,7 +1061,7 @@
                         "category":  "All-rounders",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  0.5
                     },
                     {
                         "id":  "psl-p119",
@@ -1070,7 +1070,7 @@
                         "category":  "All-rounders",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p120",
@@ -1079,7 +1079,7 @@
                         "category":  "All-rounders",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p121",
@@ -1088,7 +1088,7 @@
                         "category":  "All-rounders",
                         "country":  "Australia",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p122",
@@ -1097,7 +1097,7 @@
                         "category":  "All-rounders",
                         "country":  "Nepal",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p123",
@@ -1106,7 +1106,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p124",
@@ -1115,7 +1115,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p125",
@@ -1124,7 +1124,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p126",
@@ -1133,7 +1133,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p127",
@@ -1142,7 +1142,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p128",
@@ -1151,7 +1151,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p129",
@@ -1160,7 +1160,7 @@
                         "category":  "All-rounders",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p130",
@@ -1169,7 +1169,7 @@
                         "category":  "All-rounders",
                         "country":  "England",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p131",
@@ -1178,7 +1178,7 @@
                         "category":  "All-rounders",
                         "country":  "New Zealand",
                         "status":  "available",
-                        "basePrice":  6
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p132",
@@ -1187,7 +1187,7 @@
                         "category":  "All-rounders",
                         "country":  "West Indies",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p133",
@@ -1196,7 +1196,7 @@
                         "category":  "All-rounders",
                         "country":  "Ireland",
                         "status":  "available",
-                        "basePrice":  4
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p134",
@@ -1205,7 +1205,7 @@
                         "category":  "All-rounders",
                         "country":  "Bangladesh",
                         "status":  "available",
-                        "basePrice":  7
+                        "basePrice":  2
                     },
                     {
                         "id":  "psl-p135",
@@ -1214,7 +1214,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p136",
@@ -1223,7 +1223,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p137",
@@ -1232,7 +1232,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p138",
@@ -1241,7 +1241,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p139",
@@ -1250,7 +1250,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p140",
@@ -1259,7 +1259,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p141",
@@ -1268,7 +1268,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p142",
@@ -1277,7 +1277,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p143",
@@ -1286,7 +1286,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p144",
@@ -1295,7 +1295,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p145",
@@ -1304,7 +1304,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  3
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p146",
@@ -1313,7 +1313,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  2
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p147",
@@ -1322,7 +1322,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p148",
@@ -1331,7 +1331,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p149",
@@ -1340,7 +1340,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p150",
@@ -1349,7 +1349,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p151",
@@ -1358,7 +1358,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p152",
@@ -1367,7 +1367,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p153",
@@ -1376,7 +1376,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p154",
@@ -1385,7 +1385,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p155",
@@ -1394,7 +1394,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p156",
@@ -1403,7 +1403,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p157",
@@ -1412,7 +1412,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p158",
@@ -1421,7 +1421,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p159",
@@ -1430,7 +1430,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     },
                     {
                         "id":  "psl-p160",
@@ -1439,7 +1439,7 @@
                         "category":  "Emerging Players",
                         "country":  "Pakistan",
                         "status":  "available",
-                        "basePrice":  5
+                        "basePrice":  0.2
                     }
                 ]
 }

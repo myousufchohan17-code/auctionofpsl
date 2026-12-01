@@ -7,11 +7,5 @@
     "api/[...path].js": {
       "maxDuration": 300
     }
-  },
-  "rewrites": [
-    {
-      "source": "/:path((?!api/).*)",
-      "destination": "/index.html"
-    }
-  ]
+  }
 }

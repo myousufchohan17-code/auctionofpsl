@@ -5,30 +5,62 @@ import os from 'os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomInt } from 'node:crypto';
 import { Server } from 'socket.io';
 import pg from 'pg';
+import { analyzeSquadStandings } from './src/squadAnalysis.js';
+import { validatePlayingXI } from './src/playingXI.js';
 
 const app = express();
 const server = http.createServer(app);
+const isProduction = process.env.NODE_ENV === 'production';
+const vercelOrigins = [process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL]
+  .filter(Boolean)
+  .map((domain) => `https://${domain}`);
+const allowedOrigins = new Set(
+  [process.env.CLIENT_URL, ...vercelOrigins, ...(process.env.CORS_ORIGINS || '').split(',')]
+    .filter(Boolean)
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+);
+if (isProduction && allowedOrigins.size === 0) {
+  throw new Error('CLIENT_URL or CORS_ORIGINS must be configured for production Socket.IO access.');
+}
+const isAllowedOrigin = (origin, callback) => {
+  // Non-browser clients and health checks do not send an Origin header.
+  if (!origin) return callback(null, true);
+  const normalizedOrigin = origin.replace(/\/$/, '');
+  if (allowedOrigins.has(normalizedOrigin)) return callback(null, true);
+  if (!isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalizedOrigin)) {
+    return callback(null, true);
+  }
+  return callback(new Error('Origin is not allowed by the auction server.'));
+};
 const io = new Server(server, {
   path: '/api/socket.io',
   addTrailingSlash: false,
   cors: {
-    origin: '*',
+    origin: isAllowedOrigin,
     methods: ['GET', 'POST'],
   },
+  pingInterval: 25_000,
+  pingTimeout: 20_000,
 });
 
 const PORT = Number(process.env.PORT || 3001);
-if (process.env.VERCEL && !process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL must be configured for the Vercel deployment.');
+if (isProduction && !process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL must be configured for production; local room storage is development-only.');
 }
 const ROOM_LOOKUP = new Map();
+const roomTransactionContext = new AsyncLocalStorage();
+const TICKING_ROOMS = new Set();
+const PRESENCE_TTL_MS = 45_000;
 const DATA_DIRECTORY = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
-const ROOM_STATE_FILE = path.join(DATA_DIRECTORY, 'rooms.json');
+const ROOM_STATE_FILE = process.env.ROOM_STATE_FILE || path.join(DATA_DIRECTORY, 'rooms.json');
 const { Pool } = pg;
 const databasePool = process.env.DATABASE_URL
-  ? new Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000 })
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000, statement_timeout: 15_000, query_timeout: 20_000, keepAlive: true, keepAliveInitialDelayMillis: 10_000 })
   : null;
 let databaseReady;
 const socketRoomKeys = new Map();
@@ -48,6 +80,7 @@ const ensureDatabase = () => {
         updated_at timestamptz NOT NULL DEFAULT now(),
         PRIMARY KEY (server_id, room_code)
       )`);
+      await databasePool.query('CREATE INDEX IF NOT EXISTS auction_rooms_updated_at_idx ON auction_rooms (updated_at DESC)');
 
       // Import the old local file only when the online database is empty.
       const { rows } = await databasePool.query('SELECT COUNT(*)::int AS count FROM auction_rooms');
@@ -81,6 +114,42 @@ const TEAM_SLOTS = [
   'Hyderabad Kingsmen',
   'Rawalpindi Pindiz',
 ];
+const OVERSEAS_LIMITS = { 5: 2, 11: 4 };
+const capBasePrice = (value) => {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) && numeric > 0 ? Math.min(numeric, 2) : 2;
+};
+const capRoomBasePrices = (room) => {
+  (room.auctionQueue || []).forEach((player) => { player.basePrice = capBasePrice(player.basePrice); });
+  Object.values(room.teamData || {}).forEach((team) => {
+    (team.players || []).forEach((player) => { player.basePrice = capBasePrice(player.basePrice); });
+  });
+  return room;
+};
+const playerPoints = (player) => ({ 2: 50, 1: 40, 0.5: 30, 0.2: 20 })[Number(player.basePrice)] ?? null;
+const isOverseas = (player) => (player.country || player.nationality) !== 'Pakistan';
+const validateAndBuildResults = (room) => {
+  const participants = room.participants.filter((participant) => participant.team);
+  const teams = participants.map((participant) => room.teamData[participant.team]).filter(Boolean);
+  const limit = room.overseasLimit || OVERSEAS_LIMITS[room.squadLimit] || 4;
+  const squadLimit = Number(room.squadLimit) || 11;
+  const incompleteTeam = participants.find((participant) => (room.teamData[participant.team]?.players.length || 0) !== squadLimit);
+  if (incompleteTeam) return { error: `${incompleteTeam.team} must complete its ${squadLimit}-player squad before the auction can finish.` };
+  for (const team of teams) {
+    if (team.players.length !== squadLimit) return { error: `${team.name} has ${team.players.length}/${squadLimit} players. Complete every participating squad before ending the auction.` };
+    if (team.players.filter(isOverseas).length > limit) return { error: `${team.name} exceeds the maximum of ${limit} overseas players.` };
+    if (team.players.some((player) => playerPoints(player) === null)) return { error: `${team.name} has a player with an unrecognized base price. Results cannot be finalized.` };
+  }
+  if (!teams.length) return { error: 'Select teams and complete their squads before ending the auction.' };
+  const standings = teams.map((team) => {
+    const participant = room.participants.find((item) => item.team === team.name);
+    const localCount = team.players.filter((player) => !isOverseas(player)).length;
+    const overseasCount = team.players.length - localCount;
+    return { team: team.name, owner: participant?.name || 'Owner', players: team.players, localCount, overseasCount, overseasLimit: limit, squadLimit, points: team.players.reduce((total, player) => total + playerPoints(player), 0) };
+  }).sort((a, b) => b.points - a.points);
+  const top = standings[0].points;
+  return { result: { completedAt: new Date().toISOString(), standings, winners: standings.filter((team) => team.points === top).map((team) => team.team), tied: standings.filter((team) => team.points === top).length > 1 } };
+};
 
 const getLanAddress = () => {
   const interfaces = Object.values(os.networkInterfaces()).flat();
@@ -110,7 +179,7 @@ const PLAYER_POOL = PLAYER_SET_DATA.players.map((player, index) => ({
   nationality: player.country || 'Pakistan',
   role: player.role || 'Batter',
   category: player.category || PLAYER_SET_DATA.setName,
-  basePrice: Number(player.basePrice) || 5,
+  basePrice: capBasePrice(player.basePrice),
 }));
 
 try {
@@ -118,6 +187,7 @@ try {
   let upgradedLegacyRooms = false;
   for (const room of savedRooms) {
     room.auctionQueue = room.auctionQueue || [];
+    capRoomBasePrices(room);
     const knownPlayers = new Set(room.auctionQueue.map((player) => player.name.trim().toLowerCase()));
 
     // Extend old sprint rooms in-place so invitations keep their finalized results,
@@ -157,7 +227,7 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') console.error('Could not restore saved auction rooms:', error);
 }
-const createCode = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const createCode = () => Array.from({ length: 6 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[randomInt(36)]).join('');
 const roomChannel = (room) => `${room.server}:${room.code}`;
 const persistRooms = () => {
   if (databasePool) return;
@@ -190,6 +260,12 @@ const canonicalizeRoom = (room) => {
   delete publicRoom.joinRequests;
   return {
     ...publicRoom,
+    // Keep host-only controls tied to the socket that currently owns the
+    // room. Persisted isHost flags can be stale after a disconnect or restore.
+    participants: room.participants.map((participant) => ({
+      ...participant,
+      isHost: Boolean(room.hostId && participant.socketId === room.hostId),
+    })),
     inviteLink: roomInviteLink(room),
     teamSlots: room.teamSlots,
     teamStats: room.teamSlots.map((name) => room.teamData[name]),
@@ -210,26 +286,67 @@ const persistRoomWithClient = async (client, room) => {
     [room.server, room.code, JSON.stringify(room)],
   );
 };
+const insertNewRoomWithClient = async (client, room) => {
+  await client.query(
+    `INSERT INTO auction_rooms (server_id, room_code, room_state, updated_at)
+     VALUES ($1, $2, $3::jsonb, now())`,
+    [room.server, room.code, JSON.stringify(room)],
+  );
+};
 
-const withRoomTransaction = async (key, action) => {
+const withRoomTransaction = async (key, action, { skipLocked = false } = {}) => {
   await ensureDatabase();
   const [serverName, roomCode] = splitRoomKey(key);
   const client = await databasePool.connect();
   try {
     await client.query('BEGIN');
     const { rows } = await client.query(
-      'SELECT room_state FROM auction_rooms WHERE server_id = $1 AND room_code = $2 FOR UPDATE',
+      `SELECT room_state FROM auction_rooms WHERE server_id = $1 AND room_code = $2 FOR UPDATE${skipLocked ? ' SKIP LOCKED' : ''}`,
       [serverName, roomCode],
     );
-    if (rows[0]) ROOM_LOOKUP.set(key, rows[0].room_state);
+    // Timer workers are opportunistic. If a bid or other room action owns the
+    // row, let it finish instead of queuing another timer transaction behind it.
+    if (skipLocked && rows.length === 0) {
+      await client.query('COMMIT');
+      return null;
+    }
+    if (rows[0]) {
+      ROOM_LOOKUP.set(key, capRoomBasePrices(rows[0].room_state));
+      expireStaleParticipants(ROOM_LOOKUP.get(key));
+    }
     else ROOM_LOOKUP.delete(key);
-    await action();
-    const room = ROOM_LOOKUP.get(key);
-    if (room) await persistRoomWithClient(client, room);
-    await client.query('COMMIT');
+    const pendingBroadcasts = new Set();
+    let room;
+    await roomTransactionContext.run(pendingBroadcasts, async () => {
+      await action();
+      room = ROOM_LOOKUP.get(key);
+      if (room) await persistRoomWithClient(client, room);
+      await client.query('COMMIT');
+    });
+    // Publish state only after PostgreSQL confirms the commit. Clients never
+    // see a sale or bid that was rolled back by a failed write.
+    for (const changedRoom of pendingBroadcasts) {
+      if (changedRoom === ROOM_LIST_BROADCAST) {
+        emitRoomListNow();
+      } else {
+        const committedRoom = ROOM_LOOKUP.get(roomKeyFor(changedRoom.server, changedRoom.code));
+        if (committedRoom) broadcastRoomNow(committedRoom);
+      }
+    }
     return room || null;
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
+    // A failed transaction must not leave uncommitted state in this process.
+    try {
+      const { rows } = await client.query(
+        'SELECT room_state FROM auction_rooms WHERE server_id = $1 AND room_code = $2',
+        [serverName, roomCode],
+      );
+      if (rows[0]) ROOM_LOOKUP.set(key, capRoomBasePrices(rows[0].room_state));
+      else ROOM_LOOKUP.delete(key);
+    } catch {
+      ROOM_LOOKUP.delete(key);
+    }
     throw error;
   } finally {
     client.release();
@@ -240,22 +357,50 @@ const roomListsFromDatabase = async () => {
   await ensureDatabase();
   const { rows } = await databasePool.query('SELECT room_state FROM auction_rooms ORDER BY updated_at DESC');
   const makeList = (serverName) => rows.map(({ room_state: room }) => room)
-    .filter((room) => room.server === serverName)
-    .map((room) => ({
-      code: room.code,
-      name: room.auctionName,
-      status: room.status,
-      participants: (room.participants || []).filter((participant) => participant.connected).length,
-      maxParticipants: room.maxParticipants,
-      host: room.hostName,
-      inviteLink: roomInviteLink(room),
-    }));
+    .filter((room) => room.server === serverName && room.status !== 'completed')
+    .map(summarizeRoom)
+    .filter((room) => room.participants > 0);
   return { server1: makeList('1'), server2: makeList('2') };
+};
+
+const isParticipantOnline = (participant, now = Date.now()) => participant.connected
+  && Number.isFinite(Date.parse(participant.lastSeenAt))
+  && now - Date.parse(participant.lastSeenAt) < PRESENCE_TTL_MS;
+
+const summarizeRoom = (room) => ({
+  code: room.code,
+  name: room.auctionName,
+  status: room.status,
+  participants: (room.participants || []).filter(isParticipantOnline).length,
+  maxParticipants: room.maxParticipants,
+  host: room.hostName,
+  inviteLink: roomInviteLink(room),
+});
+
+const expireStaleParticipants = (room) => {
+  const now = Date.now();
+  for (const participant of room.participants || []) {
+    if (participant.connected && !isParticipantOnline(participant, now)) {
+      participant.connected = false;
+      participant.socketId = null;
+      participant.isHost = false;
+    }
+  }
+  if (!room.participants.some((participant) => participant.isHost && participant.connected)) {
+    const nextHost = room.participants.find((participant) => isParticipantOnline(participant, now));
+    room.participants.forEach((participant) => { participant.isHost = participant === nextHost; });
+    room.hostId = nextHost?.socketId || null;
+    if (nextHost) room.hostName = nextHost.name;
+  }
 };
 
 const runDatabaseSocketEvent = async (socket, event, args, handler) => {
   await ensureDatabase();
   const payload = args[0] || {};
+  const postTransactionTasks = [];
+  const collectPostTransactionTask = (result) => {
+    if (result && typeof result.then === 'function') postTransactionTasks.push(result);
+  };
   if (event === 'request-room-list') {
     socket.emit('rooms:list', await roomListsFromDatabase());
     return;
@@ -265,26 +410,45 @@ const runDatabaseSocketEvent = async (socket, event, args, handler) => {
     ? roomKeyFor(payload.server, payload.roomCode)
     : socketRoomKeys.get(socket.id);
   if (event === 'create-room') {
-    handler(...args);
-    const room = [...ROOM_LOOKUP.values()].find((item) => item.hostId === socket.id);
-    if (room) {
+    const pendingBroadcasts = new Set();
+    const existingRoomKeys = new Set(ROOM_LOOKUP.keys());
+    await roomTransactionContext.run(pendingBroadcasts, async () => {
+      collectPostTransactionTask(handler(...args));
+      // A host can own multiple rooms. Select the room created by this event,
+      // rather than the first room already associated with this socket.
+      const room = [...ROOM_LOOKUP.entries()]
+        .find(([roomKey, item]) => !existingRoomKeys.has(roomKey) && item.hostId === socket.id)?.[1];
+      if (!room) return;
       const client = await databasePool.connect();
       try {
         await client.query('BEGIN');
-        await persistRoomWithClient(client, room);
+        await insertNewRoomWithClient(client, room);
         await client.query('COMMIT');
         key = roomKeyFor(room.server, room.code);
       } catch (error) {
         await client.query('ROLLBACK').catch(() => {});
+        ROOM_LOOKUP.delete(roomKeyFor(room.server, room.code));
+        socket.leave(roomChannel(room));
         throw error;
       } finally {
         client.release();
       }
+    });
+    for (const room of pendingBroadcasts) {
+      if (room === ROOM_LIST_BROADCAST) emitRoomListNow();
+      else broadcastRoomNow(room);
     }
   } else if (key) {
-    await withRoomTransaction(key, () => handler(...args));
+    await withRoomTransaction(key, () => {
+      // Vercel may freeze this function between requests, so the process timer
+      // below cannot be the only thing that advances an auction. Participants
+      // poll room state while the auction is open; process expired deadlines
+      // under the same row lock before returning that state.
+      if (event === 'request-room-state') collectPostTransactionTask(tickAuctionRoom(ROOM_LOOKUP.get(key)));
+      collectPostTransactionTask(handler(...args));
+    }, { skipLocked: event === 'request-room-state' });
   } else {
-    handler(...args);
+    collectPostTransactionTask(handler(...args));
   }
 
   if (key) socketRoomKeys.set(socket.id, key);
@@ -303,13 +467,65 @@ const runDatabaseSocketEvent = async (socket, event, args, handler) => {
       client.release();
     }
   }
+  await Promise.all(postTransactionTasks);
 };
 
-const broadcastRoom = (room) => {
+const broadcastRoomNow = (room) => {
   persistRooms();
   io.to(roomChannel(room)).emit('room:state', canonicalizeRoom(room));
   const hostSocket = io.sockets.sockets.get(room.hostId);
   if (hostSocket) hostSocket.emit('room:join-requests', { roomCode: room.code, requests: room.joinRequests || [] });
+};
+const broadcastRoom = (room) => {
+  const pendingBroadcasts = roomTransactionContext.getStore();
+  if (pendingBroadcasts) {
+    pendingBroadcasts.add(room);
+    return;
+  }
+  broadcastRoomNow(room);
+};
+
+const updateCompletedRoomAiResult = async (key, standings, errorMessage) => {
+  const updateRoom = () => {
+    const room = ROOM_LOOKUP.get(key);
+    if (!room || room.status !== 'completed' || !room.finalResult) return;
+
+    if (errorMessage) {
+      room.finalResult.aiStatus = 'error';
+      room.finalResult.aiError = errorMessage;
+    } else {
+      room.finalResult.squadStandings = standings;
+      room.finalResult.aiStatus = 'completed';
+      room.finalResult.aiError = null;
+    }
+    broadcastRoom(room);
+  };
+
+  if (databasePool) await withRoomTransaction(key, updateRoom);
+  else updateRoom();
+};
+
+const SQUAD_ANALYSIS_TASKS = new Map();
+const startSquadAnalysis = (room) => {
+  const key = roomKeyFor(room.server, room.code);
+  const existingTask = SQUAD_ANALYSIS_TASKS.get(key);
+  if (existingTask) return existingTask;
+
+  const task = (async () => {
+    try {
+      const standings = analyzeSquadStandings(room.finalResult.standings);
+      await updateCompletedRoomAiResult(key, standings, null);
+    } catch (error) {
+      console.error(`Local squad ranking failed for room ${room.code}:`, error.message);
+      await updateCompletedRoomAiResult(key, null, error.message || 'Local squad analysis failed.');
+    }
+  })();
+  SQUAD_ANALYSIS_TASKS.set(key, task);
+  task.then(
+    () => { if (SQUAD_ANALYSIS_TASKS.get(key) === task) SQUAD_ANALYSIS_TASKS.delete(key); },
+    () => { if (SQUAD_ANALYSIS_TASKS.get(key) === task) SQUAD_ANALYSIS_TASKS.delete(key); },
+  );
+  return task;
 };
 
 const addActivity = (room, activity) => {
@@ -322,7 +538,16 @@ const advancePlayer = (room) => {
   if (nextIndex >= room.auctionQueue.length) {
     room.currentIndex = room.auctionQueue.length;
     room.currentPlayer = null;
-    room.status = 'completed';
+    const validation = validateAndBuildResults(room);
+    if (validation.result) {
+      room.status = 'completed';
+      room.finalResult = room.finalResult || validation.result;
+      room.finalResult.aiStatus = 'pending';
+      room.finalResult.aiError = null;
+    } else {
+      room.status = 'auction in progress';
+      room.completionError = validation.error;
+    }
     room.lastResult = null;
     room.resultCountdown = 0;
     room.resultDeadlineAt = null;
@@ -330,7 +555,7 @@ const advancePlayer = (room) => {
     addActivity(room, { type: 'completed', message: 'The auction queue is complete.' });
     broadcastRoom(room);
     emitRoomList();
-    return;
+    return validation.result ? startSquadAnalysis(room) : undefined;
   }
 
   room.currentIndex = nextIndex;
@@ -356,6 +581,7 @@ const finalizePlayer = (room, type) => {
   if (type === 'sold') {
     const team = room.teamData[room.highestBidTeam];
     if (!room.highestBidder || !team || team.remaining < room.currentBid) return false;
+    if (isOverseas(player) && team.players.filter(isOverseas).length >= (room.overseasLimit || OVERSEAS_LIMITS[room.squadLimit] || 4)) return false;
     player.sold = true;
     player.status = 'sold';
     player.soldTo = team.name;
@@ -381,30 +607,29 @@ const finalizePlayer = (room, type) => {
   return true;
 };
 
-const emitRoomList = () => {
+const ROOM_LIST_BROADCAST = Symbol('room-list-broadcast');
+const emitRoomListNow = () => {
   const payload = {
-    server1: [...ROOM_LOOKUP.values()].filter((room) => room.server === '1').map((room) => ({
-      code: room.code,
-      name: room.auctionName,
-      status: room.status,
-      participants: room.participants.filter((participant) => participant.connected).length,
-      maxParticipants: room.maxParticipants,
-      host: room.hostName,
-      inviteLink: roomInviteLink(room),
-    })),
-    server2: [...ROOM_LOOKUP.values()].filter((room) => room.server === '2').map((room) => ({
-      code: room.code,
-      name: room.auctionName,
-      status: room.status,
-      participants: room.participants.filter((participant) => participant.connected).length,
-      maxParticipants: room.maxParticipants,
-      host: room.hostName,
-      inviteLink: roomInviteLink(room),
-    })),
+    server1: [...ROOM_LOOKUP.values()]
+      .filter((room) => room.server === '1' && room.status !== 'completed')
+      .map(summarizeRoom)
+      .filter((room) => room.participants > 0),
+    server2: [...ROOM_LOOKUP.values()]
+      .filter((room) => room.server === '2' && room.status !== 'completed')
+      .map(summarizeRoom)
+      .filter((room) => room.participants > 0),
   };
 
   io.emit('rooms:list', payload);
   return payload;
+};
+const emitRoomList = () => {
+  const pendingBroadcasts = roomTransactionContext.getStore();
+  if (pendingBroadcasts) {
+    pendingBroadcasts.add(ROOM_LIST_BROADCAST);
+    return null;
+  }
+  return emitRoomListNow();
 };
 
 const ensureParticipant = (room, socket, userName, profileId) => {
@@ -412,6 +637,7 @@ const ensureParticipant = (room, socket, userName, profileId) => {
   if (existing) {
     existing.socketId = socket.id;
     existing.connected = true;
+    existing.lastSeenAt = new Date().toISOString();
     existing.name = userName || existing.name;
     if (existing.isHost) room.hostId = socket.id;
     return existing;
@@ -420,6 +646,7 @@ const ensureParticipant = (room, socket, userName, profileId) => {
   const participant = {
     socketId: socket.id,
     connected: true,
+    lastSeenAt: new Date().toISOString(),
     profileId,
     name: userName || `Player ${room.participants.length + 1}`,
     ready: false,
@@ -444,9 +671,11 @@ app.get('/api/health', async (_req, res) => {
   if (databasePool) {
     try {
       await ensureDatabase();
+      await databasePool.query('SELECT 1');
       const { rows } = await databasePool.query('SELECT COUNT(*)::int AS count FROM auction_rooms');
       return res.json({ status: 'ok', rooms: rows[0].count, storage: 'postgres' });
-    } catch {
+    } catch (error) {
+      console.error('Health check failed:', { code: error.code || null, name: error.name });
       return res.status(503).json({ status: 'error', message: 'Room storage is unavailable.' });
     }
   }
@@ -456,7 +685,8 @@ app.get('/api/rooms', async (_req, res) => {
   if (!databasePool) return res.json(emitRoomList());
   try {
     return res.json(await roomListsFromDatabase());
-  } catch {
+  } catch (error) {
+    console.error('Room list request failed:', { code: error.code || null, name: error.name });
     return res.status(503).json({ message: 'Room list is temporarily unavailable.' });
   }
 });
@@ -481,7 +711,8 @@ app.get('/api/room-state', async (req, res) => {
       room: canonicalizeRoom(room),
       joinRequests: participant?.isHost ? (room.joinRequests || []) : [],
     });
-  } catch {
+  } catch (error) {
+    console.error('Room state request failed:', { code: error.code || null, name: error.name });
     return res.status(503).json({ message: 'Room state is temporarily unavailable.' });
   }
 });
@@ -496,6 +727,15 @@ app.get('/api/teams', (_req, res) => res.json({ teams: TEAM_SLOTS.map((team, ind
   players: 0,
   foreignPlayers: 0,
 })), server: 'PSL 11' }));
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
+  const distDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+  app.use(express.static(distDirectory, { index: false, maxAge: '1h' }));
+  app.get('/{*path}', (_req, res, next) => {
+    res.sendFile(path.join(distDirectory, 'index.html'), (error) => {
+      if (error) next(error);
+    });
+  });
+}
 
 io.on('connection', (socket) => {
   if (databasePool) {
@@ -503,8 +743,13 @@ io.on('connection', (socket) => {
     socket.on = (event, handler) => {
       on(event, (...args) => {
         runDatabaseSocketEvent(socket, event, args, handler).catch((error) => {
-          console.error(`Database room event failed (${event}).`, error.message);
-          socket.emit('room:error', { message: 'The room service is temporarily unavailable. Please try again.' });
+          console.error(`Database room event failed (${event}, code ${error.code || 'unknown'}):`, error.message);
+          const transient = /^(08|53|57|40)/.test(String(error.code || ''))
+            || ['ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EPIPE'].includes(error.code)
+            || error.name === 'TimeoutError';
+          socket.emit('room:error', transient
+            ? { code: 'ROOM_STORAGE_UNAVAILABLE', message: 'Room storage is temporarily unavailable. Your last committed auction state is safe. Reconnecting…' }
+            : { code: 'ROOM_REQUEST_FAILED', message: 'This room action could not be saved. Refresh the room state and try again.' });
         });
       });
       return socket;
@@ -610,26 +855,13 @@ io.on('connection', (socket) => {
       return;
     }
 
-    const requests = room.joinRequests || (room.joinRequests = []);
-    const pending = requests.find((request) => request.profileId === participantId);
-    if (pending) {
-      pending.socketId = socket.id;
-      pending.team = team;
-      socket.emit('room:join-request:sent', { roomCode: room.code, requestId: pending.id, team });
-    } else {
-      const request = {
-        id: createCode(),
-        socketId: socket.id,
-        profileId: participantId,
-        name: String(userName || socket.data.name || 'Guest').trim(),
-        team,
-        createdAt: new Date().toISOString(),
-      };
-      requests.push(request);
-      socket.emit('room:join-request:sent', { roomCode: room.code, requestId: request.id, team });
-      addActivity(room, { type: 'join-request', message: `${request.name} requested ${team}.` });
-    }
+    const participant = ensureParticipant(room, socket, String(userName || socket.data.name || 'Guest').trim(), participantId);
+    participant.team = team;
+    participant.isHost = false;
+    socket.join(roomChannel(room));
+    addActivity(room, { type: 'joined', message: `${participant.name} joined as ${team}.`, team });
     broadcastRoom(room);
+    emitRoomList();
   });
 
   socket.on('approve-room-join', ({ server, roomCode, requestId }) => {
@@ -691,7 +923,8 @@ io.on('connection', (socket) => {
     const roomName = String(payload?.auctionName || 'PSL Auction').trim() || 'PSL Auction';
     // New rooms always use the complete ordered set sequence, including when an
     // older browser still submits a cached sprint format value.
-    const format = AUCTION_FORMATS.full;
+    const squadLimit = [5, 11].includes(Number(payload?.squadSize)) ? Number(payload.squadSize) : 11;
+    const format = { ...AUCTION_FORMATS.full, squadLimit, startingPurse: squadLimit === 5 ? 60 : 90 };
     const maxParticipants = Math.max(2, Math.min(8, Number(payload?.maxParticipants || 8)));
     const auctionTimer = 10;
     const bidIncrement = Number(payload?.bidIncrement || 1);
@@ -713,6 +946,7 @@ io.on('connection', (socket) => {
       teams: teamCount,
       auctionFormat: format.name,
       squadLimit: format.squadLimit,
+      overseasLimit: OVERSEAS_LIMITS[format.squadLimit],
       startingPurse: format.startingPurse,
       bidIncrement,
       auctionTimer,
@@ -824,6 +1058,30 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
+  socket.on('save-playing-xi', ({ roomCode, server, selection }) => {
+    const room = ROOM_LOOKUP.get(roomKeyFor(server, roomCode));
+    if (!room) {
+      socket.emit('room:error', { message: 'Auction room not found.' });
+      return;
+    }
+    const participant = room.participants.find((item) => item.socketId === socket.id);
+    if (!participant?.team || !room.teamData[participant.team]) {
+      socket.emit('room:error', { message: 'Join with a franchise team before editing its Playing XI.' });
+      return;
+    }
+
+    const team = room.teamData[participant.team];
+    const validation = validatePlayingXI(selection, team.players);
+    if (validation.error) {
+      socket.emit('room:error', { message: validation.error });
+      return;
+    }
+
+    team.playingXI = { ...validation.lineup, updatedAt: new Date().toISOString() };
+    broadcastRoom(room);
+    socket.emit('playing-xi:saved', { team: team.name, lineup: team.playingXI });
+  });
+
   socket.on('toggle-ready', ({ roomCode, server }) => {
     const room = ROOM_LOOKUP.get(`${server}:${roomCode}`);
     if (!room) return;
@@ -882,6 +1140,10 @@ io.on('connection', (socket) => {
       socket.emit('room:error', { message: 'Select a team before placing bids.' });
       return;
     }
+    if (room.highestBidTeam === participant.team) {
+      socket.emit('room:error', { message: 'Your team placed the latest bid. Wait for another team to bid before bidding again.' });
+      return;
+    }
     if (!room.currentPlayer || room.currentPlayer.sold || room.lastResult) {
       socket.emit('room:error', { message: 'This player is no longer accepting bids.' });
       return;
@@ -903,6 +1165,11 @@ io.on('connection', (socket) => {
     }
     if (room.teamData[participant.team].players.length >= room.squadLimit) {
       socket.emit('room:error', { message: `${participant.team} has reached its ${room.squadLimit}-player squad limit.` });
+      return;
+    }
+    const overseasLimit = room.overseasLimit || OVERSEAS_LIMITS[room.squadLimit] || 4;
+    if (isOverseas(room.currentPlayer) && room.teamData[participant.team].players.filter(isOverseas).length >= overseasLimit) {
+      socket.emit('room:error', { message: `Your team has reached its maximum of ${overseasLimit} overseas players.` });
       return;
     }
 
@@ -962,7 +1229,7 @@ io.on('connection', (socket) => {
       broadcastRoom(room);
       return;
     }
-    advancePlayer(room);
+    return advancePlayer(room);
   });
 
   socket.on('pause-auction', ({ roomCode, server }) => {
@@ -984,14 +1251,32 @@ io.on('connection', (socket) => {
     broadcastRoom(room);
   });
 
-  socket.on('end-auction', ({ roomCode, server }) => {
+  socket.on('end-auction', async ({ roomCode, server }) => {
     const room = ROOM_LOOKUP.get(`${server}:${roomCode}`);
     if (!room || room.hostId !== socket.id) return;
+    const canRetryAi = room.status === 'completed'
+      && room.finalResult
+      && !['pending', 'completed'].includes(room.finalResult.aiStatus);
+    if (!['auction in progress', 'paused'].includes(room.status) && !canRetryAi) {
+      socket.emit('room:error', { message: 'The host can finish an auction after all teams complete their squads.' });
+      return;
+    }
+    if (canRetryAi) {
+      room.finalResult.aiStatus = 'pending';
+      room.finalResult.aiError = null;
+      broadcastRoom(room);
+      await startSquadAnalysis(room);
+      return;
+    }
+    const validation = validateAndBuildResults(room);
+    if (validation.error) { socket.emit('room:error', { message: validation.error }); return; }
     room.status = 'completed';
+    room.finalResult = { ...validation.result, aiStatus: 'pending', aiError: null };
     room.lastResult = null;
     room.resultCountdown = 0;
     room.deadlineAt = null;
     broadcastRoom(room);
+    await startSquadAnalysis(room);
   });
 
   socket.on('leave-room', ({ roomCode, server }) => {
@@ -1037,10 +1322,30 @@ if (!process.env.VERCEL) {
 
 const tickAuctionRoom = (room) => {
   if (!room || room.status !== 'auction in progress') return;
+  // Recover rooms whose active player was lost during a restore or interrupted
+  // write. Without this, the timer has no player to finalize and the auction
+  // remains in progress forever.
+  if (!room.currentPlayer) {
+    const queuedPlayer = room.auctionQueue[room.currentIndex];
+    if (queuedPlayer && !queuedPlayer.sold) {
+      room.currentPlayer = queuedPlayer;
+      room.currentPlayer.status = 'nominated';
+      room.currentBid = queuedPlayer.basePrice || 0;
+      room.highestBidder = null;
+      room.highestBidTeam = null;
+      room.bidHistory = [];
+      setDeadline(room);
+      room.timerExpired = false;
+      addActivity(room, { type: 'nominated', message: `${queuedPlayer.name} is up for auction.` });
+      broadcastRoom(room);
+    } else {
+      return advancePlayer(room);
+    }
+  }
   if (room.lastResult) {
     if (!room.resultDeadlineAt) room.resultDeadlineAt = Date.now() + Math.max(0, room.resultCountdown || 0) * 1000;
     room.resultCountdown = Math.max(0, Math.ceil((room.resultDeadlineAt - Date.now()) / 1000));
-    if (room.resultCountdown === 0) advancePlayer(room);
+    if (room.resultCountdown === 0) return advancePlayer(room);
     else broadcastRoom(room);
     return;
   }
@@ -1049,7 +1354,12 @@ const tickAuctionRoom = (room) => {
   if (room.timer === 0) {
     room.timerExpired = true;
     const finalized = finalizePlayer(room, room.highestBidder ? 'sold' : 'unsold');
-    if (!finalized) console.error(`Unable to automatically finalize player in room ${room.code}.`);
+    if (!finalized && room.highestBidder) {
+      console.error(`Automatic sale validation failed in room ${room.code}; marking ${room.currentPlayer?.name || 'the player'} unsold.`);
+      finalizePlayer(room, 'unsold');
+    } else if (!finalized) {
+      console.error(`Unable to automatically finalize player in room ${room.code}.`);
+    }
   }
   broadcastRoom(room);
 };
@@ -1058,12 +1368,19 @@ setInterval(() => {
   for (const key of ROOM_LOOKUP.keys()) {
     const cachedRoom = ROOM_LOOKUP.get(key);
     if (cachedRoom?.status !== 'auction in progress') continue;
-    if (databasePool && (!cachedRoom.hostId || !io.sockets.sockets.has(cachedRoom.hostId))) continue;
     if (databasePool) {
-      withRoomTransaction(key, () => tickAuctionRoom(ROOM_LOOKUP.get(key)))
-        .catch((error) => console.error('Could not advance auction timer:', error.message));
+      if (TICKING_ROOMS.has(key)) continue;
+      TICKING_ROOMS.add(key);
+    let postTransactionTask;
+    withRoomTransaction(key, () => {
+      postTransactionTask = tickAuctionRoom(ROOM_LOOKUP.get(key));
+    }, { skipLocked: true })
+      .then(() => postTransactionTask)
+      .catch((error) => console.error('Could not advance auction timer:', error.message))
+      .finally(() => TICKING_ROOMS.delete(key));
     } else {
-      tickAuctionRoom(ROOM_LOOKUP.get(key));
+    Promise.resolve(tickAuctionRoom(ROOM_LOOKUP.get(key)))
+      .catch((error) => console.error('Could not advance auction timer:', error.message));
     }
   }
 }, 1000);
