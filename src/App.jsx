@@ -114,6 +114,7 @@ function App() {
   const approvalJoinAttempted = useRef(false)
   const connectionTimeoutRef = useRef(null)
   const createPendingRef = useRef(false)
+  const roomStateRequestRef = useRef({ inFlight: false, sentAt: 0 })
   const [profileId] = useState(() => {
     try {
       let id = localStorage.getItem('psl-profile-id')
@@ -126,6 +127,18 @@ function App() {
       return crypto.randomUUID()
     }
   })
+  const requestRoomState = useCallback((server, roomCode) => {
+    const socket = socketRef.current
+    if (!socket?.connected || !roomCode) return
+    const request = roomStateRequestRef.current
+    if (request.inFlight && Date.now() - request.sentAt < 5_000) return
+    roomStateRequestRef.current = { inFlight: true, sentAt: Date.now() }
+    socket.emit('request-room-state', {
+      server,
+      roomCode,
+      profileId,
+    })
+  }, [profileId])
   const roomCodeInputRef = useRef(null)
 
   const [profile, setProfile] = useState(() => {
@@ -221,6 +234,7 @@ function App() {
     })
 
     const markReconnecting = () => {
+      roomStateRequestRef.current.inFlight = false
       setConnectionStatus('reconnecting')
       clearTimeout(connectionTimeoutRef.current)
       connectionTimeoutRef.current = setTimeout(() => {
@@ -235,6 +249,7 @@ function App() {
     })
 
     socket.on('room:state', (room) => {
+      roomStateRequestRef.current.inFlight = false
       createPendingRef.current = false
       const isFirstRoomState = !activeRoomRef.current || activeRoomRef.current.code !== room.code
       activeRoomRef.current = room
@@ -285,6 +300,7 @@ function App() {
     })
 
     socket.on('room:error', ({ message }) => {
+      roomStateRequestRef.current.inFlight = false
       createPendingRef.current = false
       setStatusTone('danger')
       setStatusMessage(message)
@@ -303,13 +319,7 @@ function App() {
 
   useEffect(() => {
     const resynchronize = () => {
-      const socket = socketRef.current
-      if (!socket?.connected || !activeRoom?.code) return
-      socket.emit('request-room-state', {
-        server: activeRoom.server,
-        roomCode: activeRoom.code,
-        profileId,
-      })
+      requestRoomState(activeRoom?.server, activeRoom?.code)
     }
     const onVisibilityChange = () => { if (document.visibilityState === 'visible') resynchronize() }
     window.addEventListener('online', resynchronize)
@@ -318,26 +328,22 @@ function App() {
       window.removeEventListener('online', resynchronize)
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
-  }, [activeRoom?.server, activeRoom?.code, profileId])
+  }, [activeRoom?.server, activeRoom?.code, requestRoomState])
 
   useEffect(() => {
-    if (connectionStatus !== 'connected') return undefined
+    if (connectionStatus !== 'connected' || route === 'auction') return undefined
     const refreshRoomList = () => socketRef.current?.emit('request-room-list')
-    const timer = window.setInterval(refreshRoomList, 8_000)
+    const timer = window.setInterval(refreshRoomList, 15_000)
     return () => window.clearInterval(timer)
-  }, [connectionStatus])
+  }, [connectionStatus, route])
 
   useEffect(() => {
-    if (!activeRoom?.code || !socketRef.current?.connected) return undefined
-    const refreshRoom = () => socketRef.current?.emit('request-room-state', {
-      server: activeRoom.server,
-      roomCode: activeRoom.code,
-      profileId,
-    })
+    if (!activeRoom?.code || connectionStatus !== 'connected') return undefined
+    const refreshRoom = () => requestRoomState(activeRoom.server, activeRoom.code)
     refreshRoom()
-    const timer = window.setInterval(refreshRoom, 1500)
+    const timer = window.setInterval(refreshRoom, 2000)
     return () => window.clearInterval(timer)
-  }, [activeRoom?.server, activeRoom?.code, profileId])
+  }, [activeRoom?.server, activeRoom?.code, connectionStatus, requestRoomState])
 
   useEffect(() => {
     if (!roomPreview?.code || !pendingJoinRequest) return undefined
@@ -374,6 +380,7 @@ function App() {
   }, [roomPreview?.server, roomPreview?.code, pendingJoinRequest, profile.name, profileId])
 
   useEffect(() => {
+    if (route !== 'dashboard') return undefined
     const refreshRooms = async () => {
       try {
         const response = await fetch('/api/rooms', { cache: 'no-store' })
@@ -383,9 +390,9 @@ function App() {
       }
     }
     refreshRooms()
-    const timer = window.setInterval(refreshRooms, 5000)
+    const timer = window.setInterval(refreshRooms, 10_000)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [route])
 
   useEffect(() => {
     fetch('/api/players', { cache: 'no-store' })

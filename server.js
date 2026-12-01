@@ -59,8 +59,9 @@ const PRESENCE_TTL_MS = 45_000;
 const DATA_DIRECTORY = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
 const ROOM_STATE_FILE = process.env.ROOM_STATE_FILE || path.join(DATA_DIRECTORY, 'rooms.json');
 const { Pool } = pg;
-const databasePool = process.env.DATABASE_URL
-  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: true }, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000, statement_timeout: 15_000, query_timeout: 20_000, keepAlive: true, keepAliveInitialDelayMillis: 10_000 })
+const databaseConnectionString = process.env.DATABASE_URL?.replace(/([?&])sslmode=require(?=&|$)/i, '$1sslmode=verify-full');
+const databasePool = databaseConnectionString
+  ? new Pool({ connectionString: databaseConnectionString, ssl: { rejectUnauthorized: true }, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000, statement_timeout: 15_000, query_timeout: 20_000, keepAlive: true, keepAliveInitialDelayMillis: 10_000 })
   : null;
 let databaseReady;
 const socketRoomKeys = new Map();
@@ -298,6 +299,7 @@ const withRoomTransaction = async (key, action, { skipLocked = false } = {}) => 
   await ensureDatabase();
   const [serverName, roomCode] = splitRoomKey(key);
   const client = await databasePool.connect();
+  let originalRoomState = null;
   try {
     await client.query('BEGIN');
     const { rows } = await client.query(
@@ -311,7 +313,9 @@ const withRoomTransaction = async (key, action, { skipLocked = false } = {}) => 
       return null;
     }
     if (rows[0]) {
-      ROOM_LOOKUP.set(key, capRoomBasePrices(rows[0].room_state));
+      const loadedRoom = capRoomBasePrices(rows[0].room_state);
+      originalRoomState = JSON.stringify(loadedRoom);
+      ROOM_LOOKUP.set(key, loadedRoom);
       expireStaleParticipants(ROOM_LOOKUP.get(key));
     }
     else ROOM_LOOKUP.delete(key);
@@ -320,8 +324,10 @@ const withRoomTransaction = async (key, action, { skipLocked = false } = {}) => 
     await roomTransactionContext.run(pendingBroadcasts, async () => {
       await action();
       room = ROOM_LOOKUP.get(key);
-      if (room) await persistRoomWithClient(client, room);
+      const hasChanges = Boolean(room && JSON.stringify(room) !== originalRoomState);
+      if (hasChanges) await persistRoomWithClient(client, room);
       await client.query('COMMIT');
+      if (!hasChanges) pendingBroadcasts.clear();
     });
     // Publish state only after PostgreSQL confirms the commit. Clients never
     // see a sale or bid that was rolled back by a failed write.
@@ -446,7 +452,7 @@ const runDatabaseSocketEvent = async (socket, event, args, handler) => {
       // under the same row lock before returning that state.
       if (event === 'request-room-state') collectPostTransactionTask(tickAuctionRoom(ROOM_LOOKUP.get(key)));
       collectPostTransactionTask(handler(...args));
-    }, { skipLocked: event === 'request-room-state' });
+    });
   } else {
     collectPostTransactionTask(handler(...args));
   }
@@ -635,9 +641,13 @@ const emitRoomList = () => {
 const ensureParticipant = (room, socket, userName, profileId) => {
   const existing = room.participants.find((participant) => participant.profileId === profileId);
   if (existing) {
+    const now = Date.now();
+    const lastSeenAt = Date.parse(existing.lastSeenAt || '');
     existing.socketId = socket.id;
     existing.connected = true;
-    existing.lastSeenAt = new Date().toISOString();
+    if (!Number.isFinite(lastSeenAt) || now - lastSeenAt >= 15_000) {
+      existing.lastSeenAt = new Date(now).toISOString();
+    }
     existing.name = userName || existing.name;
     if (existing.isHost) room.hostId = socket.id;
     return existing;
@@ -1364,7 +1374,7 @@ const tickAuctionRoom = (room) => {
   broadcastRoom(room);
 };
 
-setInterval(() => {
+if (!process.env.VERCEL) setInterval(() => {
   for (const key of ROOM_LOOKUP.keys()) {
     const cachedRoom = ROOM_LOOKUP.get(key);
     if (cachedRoom?.status !== 'auction in progress') continue;

@@ -167,6 +167,12 @@ test('two participants create, join, bid, receive updates, and restore room stat
   assert.equal(recoveredRoom.highestBidTeam, initialRoom.teamSlots[1]);
   assert.equal(recoveredRoom.participants.find((participant) => participant.profileId === 'test-guest')?.isHost, false);
   assert.equal(recoveredRoom.teamStats.find((team) => team.name === hostTeam).playingXI.playerIds.length, 0);
+
+  const nextPlayerState = waitForEvent(hostSocket, 'room:state', (room) => room.currentPlayer?.order === 2);
+  hostSocket.emit('mark-unsold', { roomCode, server: '1' });
+  const nextPlayerRoom = await nextPlayerState;
+  assert.equal(nextPlayerRoom.lastResult, null);
+  assert.equal(nextPlayerRoom.status, 'auction in progress');
 });
 
 test('database outages return a safe health error and a retryable room error', async () => {
